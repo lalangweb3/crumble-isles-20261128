@@ -1,0 +1,20 @@
+{
+  "game": "CRUMBLE ISLES",
+  "version": "v1 — 1 island, 6 biomes, 8 sky seeds, 1 beacon tree, 300 seconds",
+  "competition": "make-minecraft-01",
+  "twist": "The island rim crumbles inward on a 300-second clock — the play area shrinks toward the Beacon Tree.",
+  "goal": "Collect 8 Sky Seeds across 6 biomes to grow the Beacon Tree before the edge reaches it.",
+  "filesChecked": 12,
+  "screenshotsBytes": 124624,
+  "ownerWalletPresent": true,
+  "systems": [
+    "Voxel sandbox: seeded world gen (mulberry32), break + place with inventory",
+    "Crumble clock: 1 rim ring per 300/21 s, edge reaches the beacon at 300 s",
+    "Sky Seeds: 8 glowing seeds, one per biome sector plus two extra",
+    "Win: all 8 seeds grow the Beacon. Lose: fall off, edge reaches beacon, timer ends",
+    "Software DDA voxel renderer, vanilla JS, no libraries, no CDN, no network",
+    "Title screen, HUD (seeds/score/time/edge), hotbar, end screens, restart"
+  ],
+  "checksPassed": true,
+  "checkedAt": "2026-11-28T02:15:41.858Z"
+}

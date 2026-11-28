@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUMBLE ISLES — 1 island, 6 biomes, 8 sky seeds, 300 seconds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <div id="hud" style="display:none">
+    <div class="stat gold"><small>SKY SEEDS</small><span id="hudSeeds">0 / 8</span></div>
+    <div class="stat"><small>SCORE</small><span id="hudScore">0</span></div>
+    <div class="stat" id="hudTimeBox"><small>TIME LEFT</small><span id="hudTime">5:00</span></div>
+    <div class="stat" id="hudEdgeBox"><small>EDGE TO BEACON</small><span id="hudEdge">24</span></div>
+  </div>
+
+  <div id="msg"></div>
+
+  <div id="hotbar" style="display:none"></div>
+
+  <div id="help" style="display:none">
+    WASD move &nbsp;·&nbsp; drag mouse to look &nbsp;·&nbsp; Space jump<br>
+    Click / F break &nbsp;·&nbsp; Right-click / G place &nbsp;·&nbsp; 1–5 pick block
+  </div>
+
+  <div class="touch">
+    <button id="tJump">JUMP</button>
+    <button id="tBreak">BREAK</button>
+    <button id="tPlace">PLACE</button>
+  </div>
+
+  <div class="overlay" id="title">
+    <h1>CRUMBLE ISLES</h1>
+    <h2>1 floating island · 6 biomes · 8 sky seeds · 1 beacon tree</h2>
+    <p class="pitch">The rim of the island is crumbling inward — <b>300 seconds</b> before the edge reaches the Beacon Tree.</p>
+    <p>Run across all 6 biomes, grab the <b>8 glowing Sky Seeds</b>, and grow the Beacon before the island falls away under your feet. Break blocks to clear a path, place blocks to bridge a gap — but don't fall off.</p>
+    <button id="startBtn">▶ &nbsp;START THE RUN</button>
+    <p class="keys">WASD move · mouse drag to look · Space jump · Click / F break · Right-click / G place · 1–5 pick block · R restart</p>
+  </div>
+
+  <div class="overlay" id="end">
+    <h1 id="endTitle">YOU WIN</h1>
+    <p id="endSub"></p>
+    <div id="endStats"></div>
+    <button id="againBtn">↻ &nbsp;PLAY AGAIN</button>
+    <p class="keys">Press R to restart · the island resets with the same layout</p>
+  </div>
+</div>
+
+<script src="world.js"></script>
+<script src="render.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

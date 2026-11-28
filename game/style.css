@@ -1,0 +1,84 @@
+/* CRUMBLE ISLES — HUD / title / end-screen styling. No external assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #120a24; }
+body { font-family: "Trebuchet MS", Verdana, sans-serif; color: #fff; }
+#wrap { position: relative; width: 100vw; height: 100vh; }
+canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; cursor: crosshair; }
+
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 12px 16px; pointer-events: none;
+  font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,.8);
+}
+#hud .stat {
+  background: rgba(10, 6, 28, .62); border: 2px solid rgba(255,255,255,.25);
+  border-radius: 10px; padding: 8px 14px; font-size: 20px; line-height: 1.25;
+}
+#hud .stat small { display: block; font-size: 11px; letter-spacing: 2px; color: #9fd8ff; }
+#hud .stat.warn { border-color: #ff5a4e; color: #ffb3ad; }
+#hud .stat.gold { border-color: #ffe95e; color: #ffe95e; }
+
+#msg {
+  position: absolute; top: 22%; left: 50%; transform: translateX(-50%);
+  font-size: 34px; font-weight: bold; text-align: center;
+  color: #ffe95e; text-shadow: 0 3px 8px rgba(0,0,0,.9);
+  pointer-events: none; opacity: 0; transition: opacity .2s;
+  white-space: nowrap;
+}
+#msg.show { opacity: 1; }
+
+#hotbar {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; pointer-events: none;
+}
+#hotbar .slot {
+  width: 58px; height: 58px; border-radius: 10px;
+  background: rgba(10, 6, 28, .62); border: 2px solid rgba(255,255,255,.25);
+  text-align: center; font-size: 11px; font-weight: bold; padding-top: 6px;
+}
+#hotbar .slot .sw { width: 22px; height: 22px; margin: 0 auto 3px; border-radius: 4px; border: 1px solid rgba(255,255,255,.5); }
+#hotbar .slot.sel { border-color: #ffe95e; box-shadow: 0 0 12px rgba(255,233,94,.7); }
+
+#help {
+  position: absolute; bottom: 14px; left: 16px; font-size: 13px;
+  background: rgba(10, 6, 28, .55); border-radius: 8px; padding: 8px 10px;
+  pointer-events: none; line-height: 1.5; text-shadow: 0 1px 3px rgba(0,0,0,.8);
+}
+
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(ellipse at center, rgba(18,10,36,.25) 0%, rgba(18,10,36,.78) 100%);
+  padding: 20px;
+}
+.overlay h1 {
+  font-size: 64px; letter-spacing: 4px; color: #ffe95e;
+  text-shadow: 0 4px 0 #7a4a12, 0 8px 24px rgba(0,0,0,.9);
+}
+.overlay h2 { font-size: 22px; color: #9fd8ff; margin: 10px 0 4px; }
+.overlay p { font-size: 17px; line-height: 1.55; max-width: 640px; margin: 8px 0; }
+.overlay .pitch { font-size: 19px; color: #ffd9a8; }
+.overlay button {
+  margin-top: 18px; font-size: 24px; font-weight: bold; letter-spacing: 2px;
+  padding: 14px 42px; border-radius: 12px; border: 3px solid #ffe95e;
+  background: #e0a020; color: #241300; cursor: pointer;
+}
+.overlay button:hover { background: #ffe95e; }
+.overlay .keys { font-size: 14px; color: #cfd8e0; margin-top: 14px; line-height: 1.7; }
+#end { display: none; }
+#end h1.lose { color: #ff5a4e; text-shadow: 0 4px 0 #5a0f0a, 0 8px 24px rgba(0,0,0,.9); }
+#endStats { font-size: 20px; line-height: 1.8; margin-top: 8px; }
+#endStats b { color: #ffe95e; }
+
+.touch { display: none; }
+@media (pointer: coarse) {
+  .touch {
+    display: flex; position: absolute; bottom: 84px; right: 14px; gap: 10px;
+  }
+  .touch button {
+    width: 64px; height: 64px; border-radius: 50%; font-size: 15px; font-weight: bold;
+    border: 2px solid rgba(255,255,255,.5); background: rgba(10,6,28,.6); color: #fff;
+  }
+  #help { display: none; }
+}
